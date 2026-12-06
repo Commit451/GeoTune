@@ -2,7 +2,7 @@
 
 Setup some tunes that play when you enter geofences, aka GeoTunes!
 
-[![Build Status](https://travis-ci.org/Commit451/GeoTune.svg?branch=master)](https://travis-ci.org/Commit451/GeoTune)
+[![CI](https://github.com/Commit451/GeoTune/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Commit451/GeoTune/actions/workflows/ci.yml)
 
 <img src="/art/screenshot-1.png?raw=true" width="200px"> <img src="/art/screenshot-2.png?raw=true" width="200px"> <img src="/art/screenshot-3.png?raw=true" width="200px">
 

@@ -4,9 +4,9 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.support.v7.widget.Toolbar
 import android.view.View
 import com.jawnnypoo.geotune.R
-import kotlinx.android.synthetic.main.activity_about.*
 
 /**
  * Whatchu know about me?
@@ -24,6 +24,7 @@ class AboutActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_about)
 
+        val toolbar = requireNotNull(findViewById<Toolbar>(R.id.toolbar))
         toolbar.setNavigationIcon(R.drawable.ic_back)
         toolbar.setNavigationOnClickListener {
             onBackPressed()

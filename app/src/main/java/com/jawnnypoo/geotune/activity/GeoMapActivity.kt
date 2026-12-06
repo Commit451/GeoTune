@@ -16,6 +16,7 @@ import android.support.v7.widget.Toolbar
 import android.text.TextUtils
 import android.view.View
 import android.view.inputmethod.InputMethodManager
+import android.widget.TextView
 import com.commit451.addendum.parceler.getParcelerParcelableExtra
 import com.commit451.addendum.parceler.putParcelerParcelableExtra
 import com.google.android.gms.common.GooglePlayServicesNotAvailableException
@@ -31,8 +32,6 @@ import com.jawnnypoo.geotune.data.GeoTune
 import com.jawnnypoo.geotune.service.GeoTuneModService
 import com.jawnnypoo.geotune.util.AnimUtils
 import com.jawnnypoo.geotune.util.LocationUtils
-import kotlinx.android.synthetic.main.activity_geo_map.*
-import kotlinx.android.synthetic.main.map_overlay.*
 import org.adw.library.widgets.discreteseekbar.DiscreteSeekBar
 import timber.log.Timber
 import java.util.*
@@ -82,6 +81,10 @@ class GeoMapActivity : BaseActivity() {
     var radiusColor: Int = 0
     var screenHeight: Int = 0
 
+    private val root by lazy { requireNotNull(findViewById<View>(R.id.root)) }
+    private val mapOverlay by lazy { requireNotNull(findViewById<View>(R.id.mapOverlay)) }
+    private val textName by lazy { requireNotNull(findViewById<TextView>(R.id.textName)) }
+
     private val mOnProgressChangedListener = object : DiscreteSeekBar.OnProgressChangeListener {
         override fun onProgressChanged(seekBar: DiscreteSeekBar, value: Int, fromUser: Boolean) {
             if (currentRadius != null) {
@@ -101,7 +104,7 @@ class GeoMapActivity : BaseActivity() {
         geoTunes = intent.getParcelerParcelableExtra<List<GeoTune>>(EXTRA_GEOTUNES)!!
         startingGeoTune = intent.getParcelerParcelableExtra<GeoTune>(EXTRA_STARTING_GEOTUNE)
 
-        fab.setOnClickListener {
+        requireNotNull(findViewById<View>(R.id.fab)).setOnClickListener {
             val permissionCheck = ContextCompat.checkSelfPermission(this@GeoMapActivity, Manifest.permission.ACCESS_FINE_LOCATION)
             if (permissionCheck == PackageManager.PERMISSION_GRANTED) {
                 saveGeoTune()
@@ -111,6 +114,7 @@ class GeoMapActivity : BaseActivity() {
                         REQUEST_PERMISSION_FINE_LOCATION)
             }
         }
+        val toolbar = requireNotNull(findViewById<Toolbar>(R.id.toolbar))
         toolbar.setNavigationIcon(R.drawable.ic_back)
         toolbar.setNavigationOnClickListener { onBackPressed() }
         toolbar.inflateMenu(R.menu.map)
@@ -127,7 +131,8 @@ class GeoMapActivity : BaseActivity() {
         mapOverlay.translationY = 2000f
         mapOverlay.visibility = View.GONE
 
-        radiusBar.setOnProgressChangeListener(mOnProgressChangedListener)
+        requireNotNull(findViewById<DiscreteSeekBar>(R.id.radiusBar))
+                .setOnProgressChangeListener(mOnProgressChangedListener)
 
         if (savedInstanceState != null) {
         } else {

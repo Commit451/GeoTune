@@ -1,0 +1,46 @@
+[versions]
+agp = "9.5.3"
+kotlin = "2.5.0"
+dependencyVersions = "0.67.0"
+compileSdk = "28"
+minSdk = "16"
+targetSdk = "28"
+support = "28.0.0"
+playServices = "16.0.0"
+timber = "4.7.1"
+rxjava = "2.2.6"
+rxandroid = "2.1.0"
+parceler = "1.1.11"
+discreteSeekbar = "1.0.1"
+reptar = "2.5.1"
+addendum = "1.3.1"
+fabric = "1.25.4"
+crashlytics = "2.9.8"
+
+[libraries]
+kotlinStdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
+appcompat = { module = "com.android.support:appcompat-v7", version.ref = "support" }
+recyclerview = { module = "com.android.support:recyclerview-v7", version.ref = "support" }
+design = { module = "com.android.support:design", version.ref = "support" }
+cardview = { module = "com.android.support:cardview-v7", version.ref = "support" }
+playServicesLocation = { module = "com.google.android.gms:play-services-location", version.ref = "playServices" }
+playServicesMaps = { module = "com.google.android.gms:play-services-maps", version.ref = "playServices" }
+playServicesPlaces = { module = "com.google.android.gms:play-services-places", version.ref = "playServices" }
+timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+rxjava = { module = "io.reactivex.rxjava2:rxjava", version.ref = "rxjava" }
+rxandroid = { module = "io.reactivex.rxjava2:rxandroid", version.ref = "rxandroid" }
+parcelerApi = { module = "org.parceler:parceler-api", version.ref = "parceler" }
+parcelerProcessor = { module = "org.parceler:parceler", version.ref = "parceler" }
+discreteSeekbar = { module = "org.adw.library:discrete-seekbar", version.ref = "discreteSeekbar" }
+reptar = { module = "com.github.Commit451.Reptar:reptar", version.ref = "reptar" }
+addendum = { module = "com.github.Commit451.Addendum:addendum", version.ref = "addendum" }
+addendumRecyclerview = { module = "com.github.Commit451.Addendum:addendum-recyclerview", version.ref = "addendum" }
+addendumParceler = { module = "com.github.Commit451.Addendum:addendum-parceler", version.ref = "addendum" }
+fabricGradle = { module = "io.fabric.tools:gradle", version.ref = "fabric" }
+crashlytics = { module = "com.crashlytics.sdk.android:crashlytics", version.ref = "crashlytics" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidLegacyKapt = { id = "com.android.legacy-kapt", version.ref = "agp" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+dependencyVersions = { id = "io.github.ben-manes.versions", version.ref = "dependencyVersions" }

@@ -15,6 +15,7 @@ import android.support.design.widget.Snackbar
 import android.support.v4.app.ActivityCompat
 import android.support.v4.content.ContextCompat
 import android.support.v7.widget.LinearLayoutManager
+import android.support.v7.widget.RecyclerView
 import android.view.View
 import com.commit451.addendum.parceler.getParcelerParcelable
 import com.commit451.addendum.parceler.getParcelerParcelableExtra
@@ -31,7 +32,6 @@ import com.jawnnypoo.geotune.util.FileNameHelper
 import com.jawnnypoo.geotune.util.NotificationUtils
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
-import kotlinx.android.synthetic.main.activity_main.*
 import timber.log.Timber
 import java.util.*
 
@@ -55,6 +55,11 @@ class MainActivity : BaseActivity(), LoaderManager.LoaderCallbacks<ArrayList<Geo
     var activeGeotune: GeoTune? = null
     lateinit var adapter: GeoTuneAdapter
 
+    private val root by lazy { requireNotNull(findViewById<View>(R.id.root)) }
+    private val fab by lazy { requireNotNull(findViewById<View>(R.id.fab)) }
+    private val list by lazy { requireNotNull(findViewById<RecyclerView>(R.id.list)) }
+    private val emptyView by lazy { requireNotNull(findViewById<View>(R.id.emptyView)) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -63,7 +68,7 @@ class MainActivity : BaseActivity(), LoaderManager.LoaderCallbacks<ArrayList<Geo
             activeGeotune = savedInstanceState.getParcelerParcelable<GeoTune>(STATE_ACTIVE_GEOTUNE)
         }
 
-        toolbarTitle.setOnClickListener {
+        requireNotNull(findViewById<View>(R.id.toolbarTitle)).setOnClickListener {
             navigateToAbout()
         }
 

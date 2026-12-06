@@ -2,12 +2,15 @@ package com.jawnnypoo.geotune.dialog
 
 import android.content.Context
 import android.support.v7.app.AppCompatDialog
+import android.view.View
+import android.widget.EditText
 import com.jawnnypoo.geotune.R
-import kotlinx.android.synthetic.main.dialog_edit_name.*
 
 class EditNameDialog(context: Context) : AppCompatDialog(context) {
 
     private var listener: ((name: String) -> Unit)? = null
+
+    private val textName by lazy { requireNotNull(findViewById<EditText>(R.id.textName)) }
 
     init {
         setContentView(R.layout.dialog_edit_name)
@@ -15,7 +18,7 @@ class EditNameDialog(context: Context) : AppCompatDialog(context) {
             returnName()
             true
         }
-        done.setOnClickListener {
+        requireNotNull(findViewById<View>(R.id.done)).setOnClickListener {
             returnName()
         }
     }
